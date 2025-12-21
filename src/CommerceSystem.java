@@ -1,53 +1,83 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Scanner;
 
 public class CommerceSystem {
-
-    private List<Product> products;
+    private LinkedHashMap<String, Category> map;
 
     public CommerceSystem() {
-        this(new ArrayList<Product>());
+        map = new LinkedHashMap<>();
     }
 
-    public CommerceSystem(List<Product> products) {
-        this.products = products;
+    public void addCategory(Category category) {
+        map.put(category.getName(), category);
     }
 
     public void start(Scanner sc) {
-        chooseOption(sc);
+        while (true) {
+            printOption();
+            int option = chooseOption(sc);
+            if (option == 0) {
+                System.out.println("커머스 플랫폼을 종료합니다.");
+                break;
+            } else if (option == 1) {
+                printProduct(map.get("전자제품"));
+                option = chooseOption(sc);
+                if (option != 0) {
+                    Category category = map.get("전자제품");
+                    Product product = category.getProducts().get(option - 1);
+                    System.out.println("선택한 상품: " + product.getName() + " | " + product.getPrice() + " | "
+                            + product.getExplain() + " | 재고: " + product.getStock());
+                }
+            } else if (option == 2) {
+                printProduct(map.get("의류"));
+                option = chooseOption(sc);
+                if (option != 0) {
+                    Category category = map.get("의류");
+                    Product product = category.getProducts().get(option - 1);
+                    System.out.println("선택한 상품: " + product.getName() + " | " + product.getPrice() + " | "
+                            + product.getExplain() + " | 재고: " + product.getStock());
+                }
+            } else if (option == 3) {
+                printProduct(map.get("식품"));
+                option = chooseOption(sc);
+                if (option != 0) {
+                    Category category = map.get("식품");
+                    Product product = category.getProducts().get(option - 1);
+                    System.out.println("선택한 상품: " + product.getName() + " | " + product.getPrice() + " | "
+                            + product.getExplain() + " | 재고: " + product.getStock());
+                }
+            }
+        }
     }
 
-    private void chooseOption(Scanner sc) {
-        printOption();
+    private int chooseOption(Scanner sc) {
         int option = sc.nextInt();
-        if (option == 0) {
-            System.out.println("커머스 플랫폼을 종료합니다.");
-        }
+        return option;
     }
 
     // 상품 목록 출력, 상품 목록 번호가 선택 옵션, 0은 프로그램 종료
     private void printOption() {
-        System.out.println("[ 실시간 커머스 플랫폼 - 전자제품 ]");
-        // products에 아무런 product가 없을시 printProduct()에서 IndexOutOfBoundsException 발생
-        // 위 경우 프로그램 종료 옵션만 출력하게 함
-        try {
-            printProduct();
-        } catch (IndexOutOfBoundsException e) {
+        System.out.println("[ 실시간 커머스 플랫폼 메인 ]");
+        printCategory();
+        System.out.println("0. 종료     | 프로그램 종료");
+    }
 
-        }finally {
-            System.out.printf("0. %-16s | 프로그램 종료\n", "종료");
+    private void printCategory() {
+        int idx = 1;
+        for (String key : map.keySet()) {
+            System.out.println(idx + ". " + key);
+            idx++;
         }
     }
 
-    private void printProduct() {
-        for (int idx = 1; idx <= products.size(); idx++) {
-            Product p = products.get(idx - 1);
+    private void printProduct(Category category) {
+        System.out.println("[ " + category.getName() + " 카테고리 ]");
+        int size = category.getProducts().size();
+        for (int idx = 1; idx <= size; idx++) {
+            Product p = category.getProducts().get(idx - 1);
             System.out.printf("%d. %-18s | %8d원 | %-20s\n", idx, p.getName(), p.getPrice(), p.getExplain());
         }
-    }
-
-    public List<Product> getProducts() {
-        return products;
+        System.out.println("0. 뒤로가기");
     }
 }
