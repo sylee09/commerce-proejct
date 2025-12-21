@@ -20,4 +20,16 @@ public class Customer {
     public String getGrade() {
         return grade;
     }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setGrade(String grade) {
+        this.grade = grade;
+    }
 }
