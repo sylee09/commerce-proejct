@@ -115,10 +115,12 @@ public class CommerceSystem {
                     Category category = map.get("전자제품");
                     List<Product> filter = category.getProducts().stream().filter(p -> p.getPrice() <= 1000000).toList();
                     filter.stream().forEach(p -> System.out.println(p));
+                    System.out.println();
                 } else if (option == 3) {
                     Category category = map.get("전자제품");
                     List<Product> filter = category.getProducts().stream().filter(p -> p.getPrice() > 1000000).toList();
                     filter.stream().forEach(p -> System.out.println(p));
+                    System.out.println();
                 } else if (option == 0) {
                     continue;
                 }
@@ -198,10 +200,12 @@ public class CommerceSystem {
                     Category category = map.get("의류");
                     List<Product> filter = category.getProducts().stream().filter(p -> p.getPrice() <= 1000000).toList();
                     filter.stream().forEach(p -> System.out.println(p));
+                    System.out.println();
                 } else if (option == 3) {
                     Category category = map.get("의류");
                     List<Product> filter = category.getProducts().stream().filter(p -> p.getPrice() > 1000000).toList();
                     filter.stream().forEach(p -> System.out.println(p));
+                    System.out.println();
                 } else if (option == 0) {
                     continue;
                 }
@@ -281,19 +285,21 @@ public class CommerceSystem {
                     Category category = map.get("식품");
                     List<Product> filter = category.getProducts().stream().filter(p -> p.getPrice() <= 1000000).toList();
                     filter.stream().forEach(p -> System.out.println(p));
+                    System.out.println();
                 } else if (option == 3) {
                     Category category = map.get("식품");
                     List<Product> filter = category.getProducts().stream().filter(p -> p.getPrice() > 1000000).toList();
                     filter.stream().forEach(p -> System.out.println(p));
+                    System.out.println();
                 } else if (option == 0) {
                     continue;
                 }
             } else if (option == map.size() + 1) {
                 customer.checkWishList();
-                System.out.println("1. 주문 확정       2. 메인으로 돌아가기");
+                System.out.println("1. 주문 확정   2.장바구니에서 상품 제거   3. 메인으로 돌아가기");
                 try {
                     option = chooseOption(sc);
-                    if (option < 1 || option > 2) {
+                    if (option < 1 || option > 3) {
                         throw new NotValidOptionException("유효한 값을 입력하세요");
                     }
                 } catch (NumberFormatException e) {
@@ -303,7 +309,13 @@ public class CommerceSystem {
                 }
                 if (option == 1) {
                     customer.purchaseWishList();
+                    System.out.println();
                 } else if (option == 2) {
+                    System.out.println("삭제할 상품 이름 입력: ");
+                    String name = sc.nextLine();
+                    Product product = customer.getWishList().keySet().stream().filter(p -> p.getName().equals(name)).findAny().get();
+                    customer.getWishList().remove(product);
+                } else if (option == 3) {
                     continue;
                 }
             } else if (option == map.size() + 2) {
@@ -350,9 +362,7 @@ public class CommerceSystem {
                                 deleteProduct(sc);
                             } catch (NumberFormatException e) {
                                 System.out.println("유효한 값을 입력하세요");
-                            } catch (IllegalStateException e) {
-                                System.out.println(e.getMessage());
-                            } catch (NotValidOptionException e) {
+                            } catch (IllegalStateException | NotValidOptionException e) {
                                 System.out.println(e.getMessage());
                             }
                         } else if (option == 4) {
