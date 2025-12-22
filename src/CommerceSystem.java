@@ -287,7 +287,8 @@ public class CommerceSystem {
 
     public void printAllProductInfo() {
         for (Category category : map.values()) {
-            System.out.println(category);
+            System.out.println(category.getName());
+            category.getProducts().stream().forEach(p -> System.out.println(p));
         }
     }
 
