@@ -40,44 +40,45 @@ public class CommerceSystem {
                 System.out.println("커머스 플랫폼을 종료합니다.");
                 break;
             } else if (option == 1) {
-                printProduct(map.get("전자제품"));
+                System.out.println("[ 전자제품 카테고리 ]");
+                System.out.println("1. 전체 상품 보기");
+                System.out.println("2. 가격대별 필터링 (100만원 이하)");
+                System.out.println("3. 가격대별 필터링 (100만원 초과)");
+                System.out.println("0. 뒤로가기");
                 try {
                     option = chooseOption(sc);
-                    if (option < 0 || option > map.get("전자제품").getProducts().size()) {
-                        throw new NotValidOptionException("유효한 값을 입력해주세요");
+                    if (option < 1 || option > 3) {
+                        throw new NotValidOptionException("유효한 값을 입력하세요");
                     }
                 } catch (NumberFormatException e) {
-                    System.out.println("유효한 값을 입력해주세요");
-                    continue;
+                    System.out.println("유효한 값을 입력하세요");
                 } catch (NotValidOptionException e) {
                     System.out.println(e.getMessage());
-                    continue;
                 }
-                if (option != 0) {
-                    Category category = map.get("전자제품");
-                    Product product = category.getProducts().get(option - 1);
-                    System.out.println("선택한 상품: " + product.getName() + " | " + product.getPrice() + " | "
-                            + product.getExplain() + " | 재고: " + product.getStock());
-                    printAddWishList(product.getName(), product.getPrice(), product.getExplain());
+                if (option == 1) {
+                    printProduct(map.get("전자제품"));
                     try {
                         option = chooseOption(sc);
-                        if (option > 2 || option <= 0) {
-                            throw new NotValidOptionException("유효한 값을 입력하세요");
+                        if (option < 0 || option > map.get("전자제품").getProducts().size()) {
+                            throw new NotValidOptionException("유효한 값을 입력해주세요");
                         }
                     } catch (NumberFormatException e) {
-                        System.out.println("유효한 값을 입력하세요");
+                        System.out.println("유효한 값을 입력해주세요");
                         continue;
                     } catch (NotValidOptionException e) {
                         System.out.println(e.getMessage());
                         continue;
                     }
-                    if (option == 1) {
-                        System.out.println("장바구니에 추가할 상품의 개수를 입력하세요: " + "현재재고: " + product.getStock());
-                        int num = 0;
+                    if (option != 0) {
+                        Category category = map.get("전자제품");
+                        Product product = category.getProducts().get(option - 1);
+                        System.out.println("선택한 상품: " + product.getName() + " | " + product.getPrice() + " | "
+                                + product.getExplain() + " | 재고: " + product.getStock());
+                        printAddWishList(product.getName(), product.getPrice(), product.getExplain());
                         try {
-                            num = Integer.parseInt(sc.nextLine());
-                            if (num <= 0) {
-                                throw new NotValidOptionException("0보다 큰 값을 입력해야합니다.");
+                            option = chooseOption(sc);
+                            if (option > 2 || option <= 0) {
+                                throw new NotValidOptionException("유효한 값을 입력하세요");
                             }
                         } catch (NumberFormatException e) {
                             System.out.println("유효한 값을 입력하세요");
@@ -86,54 +87,81 @@ public class CommerceSystem {
                             System.out.println(e.getMessage());
                             continue;
                         }
-                        try {
-                            customer.addProductToWishList(product, num);
-                            System.out.println(product.getName() + "가 장바구니에 추가되었습니다.");
-                        } catch (NotEnoughStockException e) {
-                            System.out.println(e.getMessage());
-                            continue;
+                        if (option == 1) {
+                            System.out.println("장바구니에 추가할 상품의 개수를 입력하세요: " + "현재재고: " + product.getStock());
+                            int num = 0;
+                            try {
+                                num = Integer.parseInt(sc.nextLine());
+                                if (num <= 0) {
+                                    throw new NotValidOptionException("0보다 큰 값을 입력해야합니다.");
+                                }
+                            } catch (NumberFormatException e) {
+                                System.out.println("유효한 값을 입력하세요");
+                                continue;
+                            } catch (NotValidOptionException e) {
+                                System.out.println(e.getMessage());
+                                continue;
+                            }
+                            try {
+                                customer.addProductToWishList(product, num);
+                                System.out.println(product.getName() + "가 장바구니에 추가되었습니다.");
+                            } catch (NotEnoughStockException e) {
+                                System.out.println(e.getMessage());
+                                continue;
+                            }
                         }
                     }
+                } else if (option == 2) {
+                    Category category = map.get("전자제품");
+                    List<Product> filter = category.getProducts().stream().filter(p -> p.getPrice() <= 1000000).toList();
+                    filter.stream().forEach(p -> System.out.println(p));
+                } else if (option == 3) {
+                    Category category = map.get("전자제품");
+                    List<Product> filter = category.getProducts().stream().filter(p -> p.getPrice() > 1000000).toList();
+                    filter.stream().forEach(p -> System.out.println(p));
+                } else if (option == 0) {
+                    continue;
                 }
             } else if (option == 2) {
-                printProduct(map.get("의류"));
+                System.out.println("[ 의류 카테고리 ]");
+                System.out.println("1. 전체 상품 보기");
+                System.out.println("2. 가격대별 필터링 (100만원 이하)");
+                System.out.println("3. 가격대별 필터링 (100만원 초과)");
+                System.out.println("0. 뒤로가기");
                 try {
                     option = chooseOption(sc);
-                    if (option < 0 || option > map.get("전자제품").getProducts().size()) {
-                        throw new NotValidOptionException("유효한 값을 입력해주세요");
+                    if (option < 1 || option > 3) {
+                        throw new NotValidOptionException("유효한 값을 입력하세요");
                     }
                 } catch (NumberFormatException e) {
-                    System.out.println("유효한 값을 입력해주세요");
-                    continue;
+                    System.out.println("유효한 값을 입력하세요");
                 } catch (NotValidOptionException e) {
                     System.out.println(e.getMessage());
-                    continue;
                 }
-                if (option != 0) {
-                    Category category = map.get("의류");
-                    Product product = category.getProducts().get(option - 1);
-                    System.out.println("선택한 상품: " + product.getName() + " | " + product.getPrice() + " | "
-                            + product.getExplain() + " | 재고: " + product.getStock());
-                    printAddWishList(product.getName(), product.getPrice(), product.getExplain());
+                if (option == 1) {
+                    printProduct(map.get("의류"));
                     try {
                         option = chooseOption(sc);
-                        if (option > 2 || option <= 0) {
-                            throw new NotValidOptionException("유효한 값을 입력하세요");
+                        if (option < 0 || option > map.get("의류").getProducts().size()) {
+                            throw new NotValidOptionException("유효한 값을 입력해주세요");
                         }
                     } catch (NumberFormatException e) {
-                        System.out.println("유효한 값을 입력하세요");
+                        System.out.println("유효한 값을 입력해주세요");
                         continue;
                     } catch (NotValidOptionException e) {
                         System.out.println(e.getMessage());
                         continue;
                     }
-                    if (option == 1) {
-                        System.out.println("장바구니에 추가할 상품의 개수를 입력하세요: " + "현재재고: " + product.getStock());
-                        int num = 0;
+                    if (option != 0) {
+                        Category category = map.get("의류");
+                        Product product = category.getProducts().get(option - 1);
+                        System.out.println("선택한 상품: " + product.getName() + " | " + product.getPrice() + " | "
+                                + product.getExplain() + " | 재고: " + product.getStock());
+                        printAddWishList(product.getName(), product.getPrice(), product.getExplain());
                         try {
-                            num = Integer.parseInt(sc.nextLine());
-                            if (num <= 0) {
-                                throw new NotValidOptionException("0보다 큰 값을 입력해야합니다.");
+                            option = chooseOption(sc);
+                            if (option > 2 || option <= 0) {
+                                throw new NotValidOptionException("유효한 값을 입력하세요");
                             }
                         } catch (NumberFormatException e) {
                             System.out.println("유효한 값을 입력하세요");
@@ -142,54 +170,81 @@ public class CommerceSystem {
                             System.out.println(e.getMessage());
                             continue;
                         }
-                        try {
-                            customer.addProductToWishList(product, num);
-                            System.out.println(product.getName() + "가 장바구니에 추가되었습니다.");
-                        } catch (NotEnoughStockException e) {
-                            System.out.println(e.getMessage());
-                            continue;
+                        if (option == 1) {
+                            System.out.println("장바구니에 추가할 상품의 개수를 입력하세요: " + "현재재고: " + product.getStock());
+                            int num = 0;
+                            try {
+                                num = Integer.parseInt(sc.nextLine());
+                                if (num <= 0) {
+                                    throw new NotValidOptionException("0보다 큰 값을 입력해야합니다.");
+                                }
+                            } catch (NumberFormatException e) {
+                                System.out.println("유효한 값을 입력하세요");
+                                continue;
+                            } catch (NotValidOptionException e) {
+                                System.out.println(e.getMessage());
+                                continue;
+                            }
+                            try {
+                                customer.addProductToWishList(product, num);
+                                System.out.println(product.getName() + "가 장바구니에 추가되었습니다.");
+                            } catch (NotEnoughStockException e) {
+                                System.out.println(e.getMessage());
+                                continue;
+                            }
                         }
                     }
+                } else if (option == 2) {
+                    Category category = map.get("의류");
+                    List<Product> filter = category.getProducts().stream().filter(p -> p.getPrice() <= 1000000).toList();
+                    filter.stream().forEach(p -> System.out.println(p));
+                } else if (option == 3) {
+                    Category category = map.get("의류");
+                    List<Product> filter = category.getProducts().stream().filter(p -> p.getPrice() > 1000000).toList();
+                    filter.stream().forEach(p -> System.out.println(p));
+                } else if (option == 0) {
+                    continue;
                 }
             } else if (option == 3) {
-                printProduct(map.get("식품"));
+                System.out.println("[ 식품 카테고리 ]");
+                System.out.println("1. 전체 상품 보기");
+                System.out.println("2. 가격대별 필터링 (100만원 이하)");
+                System.out.println("3. 가격대별 필터링 (100만원 초과)");
+                System.out.println("0. 뒤로가기");
                 try {
                     option = chooseOption(sc);
-                    if (option < 0 || option > map.get("전자제품").getProducts().size()) {
-                        throw new NotValidOptionException("유효한 값을 입력해주세요");
+                    if (option < 1 || option > 3) {
+                        throw new NotValidOptionException("유효한 값을 입력하세요");
                     }
                 } catch (NumberFormatException e) {
-                    System.out.println("유효한 값을 입력해주세요");
-                    continue;
+                    System.out.println("유효한 값을 입력하세요");
                 } catch (NotValidOptionException e) {
                     System.out.println(e.getMessage());
-                    continue;
                 }
-                if (option != 0) {
-                    Category category = map.get("식품");
-                    Product product = category.getProducts().get(option - 1);
-                    System.out.println("선택한 상품: " + product.getName() + " | " + product.getPrice() + " | "
-                            + product.getExplain() + " | 재고: " + product.getStock());
-                    printAddWishList(product.getName(), product.getPrice(), product.getExplain());
+                if (option == 1) {
+                    printProduct(map.get("식품"));
                     try {
                         option = chooseOption(sc);
-                        if (option > 2 || option <= 0) {
-                            throw new NotValidOptionException("유효한 값을 입력하세요");
+                        if (option < 0 || option > map.get("식품").getProducts().size()) {
+                            throw new NotValidOptionException("유효한 값을 입력해주세요");
                         }
                     } catch (NumberFormatException e) {
-                        System.out.println("유효한 값을 입력하세요");
+                        System.out.println("유효한 값을 입력해주세요");
                         continue;
                     } catch (NotValidOptionException e) {
                         System.out.println(e.getMessage());
                         continue;
                     }
-                    if (option == 1) {
-                        System.out.println("장바구니에 추가할 상품의 개수를 입력하세요: " + "현재재고: " + product.getStock());
-                        int num = 0;
+                    if (option != 0) {
+                        Category category = map.get("식품");
+                        Product product = category.getProducts().get(option - 1);
+                        System.out.println("선택한 상품: " + product.getName() + " | " + product.getPrice() + " | "
+                                + product.getExplain() + " | 재고: " + product.getStock());
+                        printAddWishList(product.getName(), product.getPrice(), product.getExplain());
                         try {
-                            num = Integer.parseInt(sc.nextLine());
-                            if (num <= 0) {
-                                throw new NotValidOptionException("0보다 큰 값을 입력해야합니다.");
+                            option = chooseOption(sc);
+                            if (option > 2 || option <= 0) {
+                                throw new NotValidOptionException("유효한 값을 입력하세요");
                             }
                         } catch (NumberFormatException e) {
                             System.out.println("유효한 값을 입력하세요");
@@ -198,14 +253,40 @@ public class CommerceSystem {
                             System.out.println(e.getMessage());
                             continue;
                         }
-                        try {
-                            customer.addProductToWishList(product, num);
-                            System.out.println(product.getName() + "가 장바구니에 추가되었습니다.");
-                        } catch (NotEnoughStockException e) {
-                            System.out.println(e.getMessage());
-                            continue;
+                        if (option == 1) {
+                            System.out.println("장바구니에 추가할 상품의 개수를 입력하세요: " + "현재재고: " + product.getStock());
+                            int num = 0;
+                            try {
+                                num = Integer.parseInt(sc.nextLine());
+                                if (num <= 0) {
+                                    throw new NotValidOptionException("0보다 큰 값을 입력해야합니다.");
+                                }
+                            } catch (NumberFormatException e) {
+                                System.out.println("유효한 값을 입력하세요");
+                                continue;
+                            } catch (NotValidOptionException e) {
+                                System.out.println(e.getMessage());
+                                continue;
+                            }
+                            try {
+                                customer.addProductToWishList(product, num);
+                                System.out.println(product.getName() + "가 장바구니에 추가되었습니다.");
+                            } catch (NotEnoughStockException e) {
+                                System.out.println(e.getMessage());
+                                continue;
+                            }
                         }
                     }
+                } else if (option == 2) {
+                    Category category = map.get("식품");
+                    List<Product> filter = category.getProducts().stream().filter(p -> p.getPrice() <= 1000000).toList();
+                    filter.stream().forEach(p -> System.out.println(p));
+                } else if (option == 3) {
+                    Category category = map.get("식품");
+                    List<Product> filter = category.getProducts().stream().filter(p -> p.getPrice() > 1000000).toList();
+                    filter.stream().forEach(p -> System.out.println(p));
+                } else if (option == 0) {
+                    continue;
                 }
             } else if (option == map.size() + 1) {
                 customer.checkWishList();
