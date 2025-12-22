@@ -265,11 +265,59 @@ public class CommerceSystem {
                                 System.out.println("유효한 값을 입력하세요");
                             }
                         } else if (option == 3) {
-
+                            try {
+                                deleteProduct(sc);
+                            } catch (NumberFormatException e) {
+                                System.out.println("유효한 값을 입력하세요");
+                            } catch (IllegalStateException e) {
+                                System.out.println(e.getMessage());
+                            } catch (NotValidOptionException e) {
+                                System.out.println(e.getMessage());
+                            }
+                        } else if (option == 4) {
+                            printAllProductInfo();
+                        } else if (option == 0) {
+                            break;
                         }
                     }
                 }
             }
+        }
+    }
+
+    public void printAllProductInfo() {
+        for (Category category : map.values()) {
+            System.out.println(category);
+        }
+    }
+
+    public void deleteProduct(Scanner sc) {
+        System.out.println("삭제할 상품 이름을 입력해주세요: ");
+        String name = sc.nextLine();
+        Product found = null;
+        List<Product> list = null;
+        for (Category category : map.values()) {
+            list = category.getProducts();
+            Optional<Product> first = list.stream().filter(element -> element.getName().equals(name)).findFirst();
+            if (first.isPresent()) {
+                found = first.get();
+                break;
+            }
+        }
+
+        if (found == null) {
+            throw new IllegalStateException("삭제할 상품이 등록되지 않음");
+        }
+
+        System.out.println(found.getName() + " | " + found.getExplain() + " | " + found.getPrice() + "을 삭제하시겠습니까?");
+        System.out.println("1. 예    2. 아니오");
+        int option = chooseOption(sc);
+        if (option > 2 || option < 1) {
+            throw new NotValidOptionException("유효한 값을 입력해주세요");
+        }
+
+        if (option == 1) {
+            list.remove(found);
         }
     }
 
