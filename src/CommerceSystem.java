@@ -1,4 +1,3 @@
-import java.util.InputMismatchException;
 import java.util.LinkedHashMap;
 import java.util.Scanner;
 
@@ -55,10 +54,15 @@ public class CommerceSystem {
                     option = chooseOption(sc);
                     if (option == 1) {
                         System.out.println("장바구니에 추가할 상품의 개수를 입력하세요: " + "현재재고: " + product.getStock());
-                        int num = sc.nextInt();
+                        int num = 0;
+                        try {
+                            num = Integer.parseInt(sc.nextLine());
+                        } catch (NumberFormatException e) {
+                            System.out.println("유효한 값을 입력하세요");
+                        }
                         try {
                             customer.addProductToWishList(product, num);
-                            System.out.println(product.getName()+"가 장바구니에 추가되었습니다.");
+                            System.out.println(product.getName() + "가 장바구니에 추가되었습니다.");
                         } catch (NotEnoughStockException e) {
                             System.out.println(e.getMessage());
                         }
@@ -87,7 +91,12 @@ public class CommerceSystem {
                     option = chooseOption(sc);
                     if (option == 1) {
                         System.out.println("장바구니에 추가할 상품의 개수를 입력하세요: " + "현재재고: " + product.getStock());
-                        int num = sc.nextInt();
+                        int num = 0;
+                        try {
+                            num = Integer.parseInt(sc.nextLine());
+                        } catch (NumberFormatException e) {
+                            System.out.println("유효한 값을 입력하세요");
+                        }
                         try {
                             customer.addProductToWishList(product, num);
                             System.out.println(product.getName()+"가 장바구니에 추가되었습니다.");
@@ -119,7 +128,12 @@ public class CommerceSystem {
                     option = chooseOption(sc);
                     if (option == 1) {
                         System.out.println("장바구니에 추가할 상품의 개수를 입력하세요: " + "현재재고: " + product.getStock());
-                        int num = sc.nextInt();
+                        int num = 0;
+                        try {
+                            num = Integer.parseInt(sc.nextLine());
+                        } catch (NumberFormatException e) {
+                            System.out.println("유효한 값을 입력하세요");
+                        }
                         try {
                             customer.addProductToWishList(product, num);
                             System.out.println(product.getName()+"가 장바구니에 추가되었습니다.");

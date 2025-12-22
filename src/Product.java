@@ -29,6 +29,10 @@ public class Product {
         return stock;
     }
 
+    public void setStock(int stock) {
+        this.stock = stock;
+    }
+
     public boolean haveEnoughStock(int num) {
         return stock > num;
     }

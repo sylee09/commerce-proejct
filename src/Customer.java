@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Customer {
     private String name;
@@ -17,6 +18,7 @@ public class Customer {
     public void addProductToWishList(Product product, int num) {
         if (product.haveEnoughStock(num)) {
             wishList.put(product, num);
+
         } else {
             throw new NotEnoughStockException("상품 재고가 부족합니다.");
         }
@@ -52,5 +54,14 @@ public class Customer {
 
     public void setGrade(String grade) {
         this.grade = grade;
+    }
+
+    public void purchaseWishList() {
+        for (Map.Entry<Product, Integer> entry : wishList.entrySet()) {
+            Product p = entry.getKey();
+            int num = entry.getValue();
+            p.setStock(p.getStock() - num);
+        }
+        wishList.clear();
     }
 }
