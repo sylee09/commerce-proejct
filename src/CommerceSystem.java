@@ -318,6 +318,7 @@ public class CommerceSystem {
 
         if (option == 1) {
             list.remove(found);
+            customer.getWishList().remove(found);
         }
     }
 
