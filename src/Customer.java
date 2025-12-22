@@ -1,15 +1,13 @@
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class Customer {
     private String name;
     private String email;
-    private String grade;
+    private Grade grade;
     private HashMap<Product, Integer> wishList = new HashMap<>();
 
-    public Customer(String name, String email, String grade) {
+    public Customer(String name, String email, Grade grade) {
         this.name = name;
         this.email = email;
         this.grade = grade;
@@ -36,7 +34,7 @@ public class Customer {
         return email;
     }
 
-    public String getGrade() {
+    public Grade getGrade() {
         return grade;
     }
 
@@ -52,12 +50,13 @@ public class Customer {
         this.email = email;
     }
 
-    public void setGrade(String grade) {
+    public void setGrade(Grade grade) {
         this.grade = grade;
     }
 
     public void purchaseWishList() {
         int totalPrice = getTotalPrice();
+        totalPrice = totalPrice - (totalPrice * grade.getDiscount() / 100);
         System.out.println("주문이 완료되었습니다! 총 금액: " + totalPrice);
         for (Map.Entry<Product, Integer> entry : wishList.entrySet()) {
             Product p = entry.getKey();
@@ -71,6 +70,7 @@ public class Customer {
     public void checkWishList() {
         System.out.println("[ 장바구니 내역 ]");
         int totalPrice = getTotalPrice();
+        totalPrice = totalPrice - (totalPrice * grade.getDiscount() / 100);
         System.out.println();
         System.out.println("[ 총 주문 금액 ]");
         System.out.println(totalPrice + "원");

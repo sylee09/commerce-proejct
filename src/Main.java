@@ -5,7 +5,8 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        Customer customer = new Customer("lee", "123@gmail.com", "A");
+        Customer customer = new Customer("lee", "123@gmail.com", Grade.GOLD);
+
         CommerceSystem commerceSystem = new CommerceSystem(customer);
         ArrayList<Product> products1 = new ArrayList<>();
         products1.add(new Product("ps5", 500000, "콘솔 게임기입니다.", 100));
