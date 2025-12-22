@@ -264,6 +264,8 @@ public class CommerceSystem {
                             } catch (NumberFormatException e) {
                                 System.out.println("유효한 값을 입력하세요");
                             }
+                        } else if (option == 3) {
+
                         }
                     }
                 }
@@ -311,6 +313,27 @@ public class CommerceSystem {
             System.out.println();
 
             System.out.println(found.getName() + "의 가격이 " + oldPrice + "원 -> " + newPrice + "원으로 수정되었습니다.");
+        } else if (option == 2) {
+            String oldExplain = found.getExplain();
+            System.out.println("현재 설명: " + oldExplain);
+            System.out.println("새로운 설명을 입력해주세요: ");
+            String newExplain = sc.nextLine();
+            found.setExplain(newExplain);
+
+            System.out.println();
+
+            System.out.println(found.getName() + "의 설명이 " + oldExplain + " -> " + newExplain + "으로 수정되었습니다.");
+        } else if (option == 3) {
+            int oldStock = found.getStock();
+            System.out.println("현재 재고: " + oldStock);
+            System.out.println("새로운 재고를 입력해주세요: ");
+            String str = sc.nextLine();
+            int newStock = Integer.parseInt(str);
+            found.setStock(newStock);
+
+            System.out.println();
+
+            System.out.println(found.getName() + "의 재고가 " + oldStock + " -> " + newStock + "으로 수정되었습니다.");
         }
 
     }
