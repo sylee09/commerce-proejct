@@ -57,11 +57,33 @@ public class Customer {
     }
 
     public void purchaseWishList() {
+        int totalPrice = getTotalPrice();
+        System.out.println("주문이 완료되었습니다! 총 금액: " + totalPrice);
         for (Map.Entry<Product, Integer> entry : wishList.entrySet()) {
             Product p = entry.getKey();
             int num = entry.getValue();
+            System.out.println(p.getName() + " 재고가 " + p.getStock() + "개 -> " + (p.getStock() - num) + "개로 업데이트되었습니다.");
             p.setStock(p.getStock() - num);
         }
         wishList.clear();
+    }
+
+    public void checkWishList() {
+        System.out.println("[ 장바구니 내역 ]");
+        int totalPrice = getTotalPrice();
+        System.out.println();
+        System.out.println("[ 총 주문 금액 ]");
+        System.out.println(totalPrice + "원");
+    }
+
+    private int getTotalPrice() {
+        int totalPrice = 0;
+        for (Map.Entry<Product, Integer> entry : wishList.entrySet()) {
+            Product p = entry.getKey();
+            int num = entry.getValue();
+            System.out.println(p.getName() + " | " + p.getPrice() + " | " + p.getExplain() + " | " + "수량: " + num);
+            totalPrice += (p.getPrice() * num);
+        }
+        return totalPrice;
     }
 }

@@ -34,7 +34,7 @@ public class Product {
     }
 
     public boolean haveEnoughStock(int num) {
-        return stock > num;
+        return stock >= num;
     }
 
     @Override

@@ -4,6 +4,7 @@ import java.util.Scanner;
 public class CommerceSystem {
     private LinkedHashMap<String, Category> map;
     private Customer customer;
+    static int idx = 1;
 
     public CommerceSystem(Customer customer) {
         map = new LinkedHashMap<>();
@@ -20,13 +21,19 @@ public class CommerceSystem {
             int option = -1;
             try {
                 option = chooseOption(sc);
-                if (option > map.size() || option < 0) {
+                if (customer.getWishList().isEmpty() && option > map.size() || option < 0) {
                     throw new NotValidOptionException("유효한 값을 입력해주세요");
+                } else if (!customer.getWishList().isEmpty()) {
+                    if (option > map.size() + 2 || option < 0) {
+                        throw new NotValidOptionException("유효한 값을 입력해주세요");
+                    }
                 }
             } catch (NumberFormatException e) {
                 System.out.println("유효한 값을 입력해주세요");
+                continue;
             } catch (NotValidOptionException e) {
                 System.out.println(e.getMessage());
+                continue;
             }
             if (option == 0) {
                 System.out.println("커머스 플랫폼을 종료합니다.");
@@ -51,20 +58,39 @@ public class CommerceSystem {
                     System.out.println("선택한 상품: " + product.getName() + " | " + product.getPrice() + " | "
                             + product.getExplain() + " | 재고: " + product.getStock());
                     printAddWishList(product.getName(), product.getPrice(), product.getExplain());
-                    option = chooseOption(sc);
+                    try {
+                        option = chooseOption(sc);
+                        if (option > 2 || option <= 0) {
+                            throw new NotValidOptionException("유효한 값을 입력하세요");
+                        }
+                    } catch (NumberFormatException e) {
+                        System.out.println("유효한 값을 입력하세요");
+                        continue;
+                    } catch (NotValidOptionException e) {
+                        System.out.println(e.getMessage());
+                        continue;
+                    }
                     if (option == 1) {
                         System.out.println("장바구니에 추가할 상품의 개수를 입력하세요: " + "현재재고: " + product.getStock());
                         int num = 0;
                         try {
                             num = Integer.parseInt(sc.nextLine());
+                            if (num <= 0) {
+                                throw new NotValidOptionException("0보다 큰 값을 입력해야합니다.");
+                            }
                         } catch (NumberFormatException e) {
                             System.out.println("유효한 값을 입력하세요");
+                            continue;
+                        } catch (NotValidOptionException e) {
+                            System.out.println(e.getMessage());
+                            continue;
                         }
                         try {
                             customer.addProductToWishList(product, num);
                             System.out.println(product.getName() + "가 장바구니에 추가되었습니다.");
                         } catch (NotEnoughStockException e) {
                             System.out.println(e.getMessage());
+                            continue;
                         }
                     }
                 }
@@ -88,20 +114,39 @@ public class CommerceSystem {
                     System.out.println("선택한 상품: " + product.getName() + " | " + product.getPrice() + " | "
                             + product.getExplain() + " | 재고: " + product.getStock());
                     printAddWishList(product.getName(), product.getPrice(), product.getExplain());
-                    option = chooseOption(sc);
+                    try {
+                        option = chooseOption(sc);
+                        if (option > 2 || option <= 0) {
+                            throw new NotValidOptionException("유효한 값을 입력하세요");
+                        }
+                    } catch (NumberFormatException e) {
+                        System.out.println("유효한 값을 입력하세요");
+                        continue;
+                    } catch (NotValidOptionException e) {
+                        System.out.println(e.getMessage());
+                        continue;
+                    }
                     if (option == 1) {
                         System.out.println("장바구니에 추가할 상품의 개수를 입력하세요: " + "현재재고: " + product.getStock());
                         int num = 0;
                         try {
                             num = Integer.parseInt(sc.nextLine());
+                            if (num <= 0) {
+                                throw new NotValidOptionException("0보다 큰 값을 입력해야합니다.");
+                            }
                         } catch (NumberFormatException e) {
                             System.out.println("유효한 값을 입력하세요");
+                            continue;
+                        } catch (NotValidOptionException e) {
+                            System.out.println(e.getMessage());
+                            continue;
                         }
                         try {
                             customer.addProductToWishList(product, num);
                             System.out.println(product.getName()+"가 장바구니에 추가되었습니다.");
                         } catch (NotEnoughStockException e) {
                             System.out.println(e.getMessage());
+                            continue;
                         }
                     }
                 }
@@ -125,23 +170,62 @@ public class CommerceSystem {
                     System.out.println("선택한 상품: " + product.getName() + " | " + product.getPrice() + " | "
                             + product.getExplain() + " | 재고: " + product.getStock());
                     printAddWishList(product.getName(), product.getPrice(), product.getExplain());
-                    option = chooseOption(sc);
+                    try {
+                        option = chooseOption(sc);
+                        if (option > 2 || option <= 0) {
+                            throw new NotValidOptionException("유효한 값을 입력하세요");
+                        }
+                    } catch (NumberFormatException e) {
+                        System.out.println("유효한 값을 입력하세요");
+                        continue;
+                    } catch (NotValidOptionException e) {
+                        System.out.println(e.getMessage());
+                        continue;
+                    }
                     if (option == 1) {
                         System.out.println("장바구니에 추가할 상품의 개수를 입력하세요: " + "현재재고: " + product.getStock());
                         int num = 0;
                         try {
                             num = Integer.parseInt(sc.nextLine());
+                            if (num <= 0) {
+                                throw new NotValidOptionException("0보다 큰 값을 입력해야합니다.");
+                            }
                         } catch (NumberFormatException e) {
                             System.out.println("유효한 값을 입력하세요");
+                            continue;
+                        } catch (NotValidOptionException e) {
+                            System.out.println(e.getMessage());
+                            continue;
                         }
                         try {
                             customer.addProductToWishList(product, num);
                             System.out.println(product.getName()+"가 장바구니에 추가되었습니다.");
                         } catch (NotEnoughStockException e) {
                             System.out.println(e.getMessage());
+                            continue;
                         }
                     }
                 }
+            } else if (option == map.size() + 1) {
+                customer.checkWishList();
+                System.out.println("1. 주문 확정       2. 메인으로 돌아가기");
+                try {
+                    option = chooseOption(sc);
+                    if (option < 1 || option > 2) {
+                        throw new NotValidOptionException("유효한 값을 입력하세요");
+                    }
+                } catch (NumberFormatException e) {
+                    System.out.println("유효한 값을 입력하세요");
+                } catch (NotValidOptionException e) {
+                    System.out.println(e.getMessage());
+                }
+                if (option == 1) {
+                    customer.purchaseWishList();
+                } else if (option == 2) {
+                    continue;
+                }
+            } else if (option == map.size() + 2) {
+                customer.getWishList().clear();
             }
         }
     }
@@ -162,13 +246,18 @@ public class CommerceSystem {
 
     // 상품 목록 출력, 상품 목록 번호가 선택 옵션, 0은 프로그램 종료
     private void printOption() {
+        idx = 1;
         System.out.println("[ 실시간 커머스 플랫폼 메인 ]");
         printCategory();
         System.out.println("0. 종료     | 프로그램 종료");
+        if (!customer.getWishList().isEmpty()) {
+            System.out.println("[ 주문 관리 ]");
+            System.out.println(idx++ + ". 장바구니 확인  | 장바구니를 확인 후 주문합니다.");
+            System.out.println(idx++ + ". 주문 취소  | 진행중인 주문을 취소합니다.");
+        }
     }
 
     private void printCategory() {
-        int idx = 1;
         for (String key : map.keySet()) {
             System.out.println(idx + ". " + key);
             idx++;
