@@ -1,5 +1,4 @@
-import java.util.LinkedHashMap;
-import java.util.Scanner;
+import java.util.*;
 
 public class CommerceSystem {
     private LinkedHashMap<String, Category> map;
@@ -21,10 +20,12 @@ public class CommerceSystem {
             int option = -1;
             try {
                 option = chooseOption(sc);
-                if (customer.getWishList().isEmpty() && option > map.size() || option < 0) {
-                    throw new NotValidOptionException("유효한 값을 입력해주세요");
+                if (customer.getWishList().isEmpty() && option != 6) {
+                    if (option > map.size()) {
+                        throw new NotValidOptionException("유효한 값을 입력해주세요");
+                    }
                 } else if (!customer.getWishList().isEmpty()) {
-                    if (option > map.size() + 2 || option < 0) {
+                    if (option > 6 || option < 0) {
                         throw new NotValidOptionException("유효한 값을 입력해주세요");
                     }
                 }
@@ -143,7 +144,7 @@ public class CommerceSystem {
                         }
                         try {
                             customer.addProductToWishList(product, num);
-                            System.out.println(product.getName()+"가 장바구니에 추가되었습니다.");
+                            System.out.println(product.getName() + "가 장바구니에 추가되었습니다.");
                         } catch (NotEnoughStockException e) {
                             System.out.println(e.getMessage());
                             continue;
@@ -199,7 +200,7 @@ public class CommerceSystem {
                         }
                         try {
                             customer.addProductToWishList(product, num);
-                            System.out.println(product.getName()+"가 장바구니에 추가되었습니다.");
+                            System.out.println(product.getName() + "가 장바구니에 추가되었습니다.");
                         } catch (NotEnoughStockException e) {
                             System.out.println(e.getMessage());
                             continue;
@@ -226,8 +227,166 @@ public class CommerceSystem {
                 }
             } else if (option == map.size() + 2) {
                 customer.getWishList().clear();
+            } else if (option == 6) {
+                String password;
+                int cnt = 0;
+                boolean isManager = false;
+                while (cnt < 3) {
+                    System.out.println("관리자 비밀번호를 입력해주세요: ");
+                    password = getPassword(sc);
+                    if (password.equals(ManagerInfo.MANAGER_PASSWORD)) {
+                        isManager = true;
+                        break;
+                    } else {
+                        cnt++;
+                    }
+                }
+                if (isManager) {
+                    while (true) {
+                        printManagerOption();
+                        try {
+                            option = chooseOption(sc);
+                            if (option > 4 || option < 0) {
+                                throw new NotValidOptionException("유효한 값을 입력해주세요");
+                            }
+                        } catch (NumberFormatException e) {
+                            System.out.println("유효한 값을 입력해주세요");
+                        } catch (NotValidOptionException e) {
+                            System.out.println(e.getMessage());
+                        }
+                        if (option == 1) {
+                            addProductToCategory(sc);
+                        } else if (option == 2) {
+                            try {
+                                modifyProduct(sc);
+                            } catch (IllegalStateException e) {
+                                System.out.println(e.getMessage());
+                            } catch (NumberFormatException e) {
+                                System.out.println("유효한 값을 입력하세요");
+                            }
+                        }
+                    }
+                }
             }
         }
+    }
+
+    public void modifyProduct(Scanner sc) {
+        System.out.println("수정할 상품명을 입력해주세요: ");
+        String name = sc.nextLine();
+        Product found = null;
+        for (Category category : map.values()) {
+            List<Product> list = category.getProducts();
+            Optional<Product> first = list.stream().filter(element -> element.getName().equals(name)).findFirst();
+            if (first.isPresent()) {
+                found = first.get();
+                break;
+            }
+        }
+
+        if (found == null) {
+            throw new IllegalStateException("수정할 상품이 등록되지 않음");
+        }
+        printModifyOption();
+        int option = 0;
+        try {
+            option = chooseOption(sc);
+            if (option <= 0 || option > 3) {
+                throw new NotValidOptionException("유효한 값을 입력하세요");
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("유효한 값을 입력하세요");
+        } catch (NotValidOptionException e) {
+            System.out.println(e.getMessage());
+        }
+
+        if (option == 1) {
+            int oldPrice = found.getPrice();
+            System.out.println("현재 가격: " + oldPrice + "원");
+            System.out.println("새로운 가격을 입력해주세요: ");
+            String str = sc.nextLine();
+            int newPrice = Integer.parseInt(str);
+            found.setPrice(newPrice);
+
+            System.out.println();
+
+            System.out.println(found.getName() + "의 가격이 " + oldPrice + "원 -> " + newPrice + "원으로 수정되었습니다.");
+        }
+
+    }
+
+    private void printModifyOption() {
+        System.out.println("수정할 항목을 선택해주세요: ");
+        System.out.println("1. 가격");
+        System.out.println("2. 설명");
+        System.out.println("3. 재고수량");
+    }
+
+    public void addProductToCategory(Scanner sc) {
+        System.out.println("어느 카테고리에 상품을 추가하시겠습니까?");
+        HashMap<Integer, String> opMap = new HashMap<>();
+        int op = 1;
+        int option = 0;
+        for (Map.Entry<String, Category> entry : map.entrySet()) {
+            System.out.println(op + ". " + entry.getKey());
+            opMap.put(op, entry.getKey());
+            op++;
+        }
+        try {
+            option = chooseOption(sc);
+            if (option > map.size()) {
+                throw new NotValidOptionException("유효한 값을 입력하세요");
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("유효한 값을 입력하세요");
+        } catch (NotValidOptionException e) {
+            System.out.println(e.getMessage());
+        }
+
+        try {
+            addProductToCategoryHelper(opMap, option, sc);
+        } catch (IllegalStateException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    public void addProductToCategoryHelper(HashMap<Integer, String> opMap, int op, Scanner sc) {
+        System.out.println("[ " + opMap.get(op) + " 카테고리에 상품 추가 ]");
+        System.out.print("상품명을 입력해주세요: ");
+        String name = sc.nextLine();
+        System.out.print("가격을 입력해주세요: ");
+        int price = sc.nextInt();
+        sc.nextLine();
+        System.out.print("상품 설명을 입력해주세요: ");
+        String explain = sc.nextLine();
+        System.out.print("재고 수량을 입력해주세요: ");
+        int stock = sc.nextInt();
+        sc.nextLine();
+
+        System.out.println(name + " | " + price + "원 | " + explain + " | " + "재고: " + stock + "개 위 정보로 상품을 추가하시겠습니까?");
+        System.out.println("1. 확인   2. 취소");
+        int choice = sc.nextInt();
+        sc.nextLine();
+        if (choice == 1) {
+            List<Product> products = map.get(opMap.get(op)).getProducts();
+            Product product = new Product(name, price, explain, stock);
+            for (Category category : map.values()) {
+                category.getProducts().stream().filter(p -> p.getName().equals(name)).findAny().ifPresent(v -> {
+                    throw new IllegalStateException("동일한 이름의 상품이 존재함");
+                });
+            }
+            products.add(product);
+            System.out.println("상품이 성공적으로 추가되었습니다!");
+        }
+    }
+
+    public void printManagerOption() {
+        System.out.println("[ 관리자 모드 ]");
+        System.out.println("1. 상품 추가");
+        System.out.println("2. 상품 수정");
+        System.out.println("3. 상품 삭제");
+        System.out.println("4. 전체 상품 현황");
+        System.out.println("0. 메인으로 돌아가기");
     }
 
     public Customer getCustomer() {
@@ -255,6 +414,7 @@ public class CommerceSystem {
             System.out.println(idx++ + ". 장바구니 확인  | 장바구니를 확인 후 주문합니다.");
             System.out.println(idx++ + ". 주문 취소  | 진행중인 주문을 취소합니다.");
         }
+        System.out.println("6. 관리자 모드");
     }
 
     private void printCategory() {
@@ -279,5 +439,9 @@ public class CommerceSystem {
         System.out.println(name + " | " + price + " | " + explain);
         System.out.println("위 상품을 장바구니에 추가하시겠습니까?");
         System.out.println("1. 확인      2. 취소");
+    }
+
+    private String getPassword(Scanner sc) {
+        return sc.nextLine();
     }
 }

@@ -33,6 +33,14 @@ public class Product {
         this.stock = stock;
     }
 
+    public void setPrice(int price) {
+        this.price = price;
+    }
+
+    public void setExplain(String explain) {
+        this.explain = explain;
+    }
+
     public boolean haveEnoughStock(int num) {
         return stock >= num;
     }
